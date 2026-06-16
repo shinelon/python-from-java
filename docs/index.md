@@ -160,4 +160,15 @@ pip install <package>
 | 13 | 贯穿项目实战 | 用纯标准库写一个 CLI 工具 |
 | 14 | 进阶路线图 | 下一步学什么 |
 
-准备好了？从 [第 1 章 · 语法快速对照](01-syntax.md) 开始。
+### 进阶 · Web 后端（FastAPI + pydantic）
+
+> 贯穿项目 `bookmarks-api`：一个带数据库、认证、测试的 REST API。详见 [进阶 1](web/01-pydantic.md)。
+
+| 章 | 主题 | 关键 Java 对照 |
+|---|---|---|
+| 进阶 1 | pydantic v2 | DTO + Bean Validation + Jackson |
+| 进阶 2 | FastAPI 核心与异步 | Spring Boot（类型驱动） |
+| 进阶 3 | 持久化与认证 | JPA/Hibernate + Spring Security |
+| 进阶 4 | 测试与部署 | MockMvc + Tomcat/部署 |
+
+准备好了？从 [第 1 章 · 语法快速对照](01-syntax.md) 开始；若已掌握核心，直接跳 [进阶 1 · pydantic](web/01-pydantic.md)。

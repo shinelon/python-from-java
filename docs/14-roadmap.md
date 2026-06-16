@@ -15,7 +15,7 @@
 | Jackson + Bean Validation | **pydantic**（数据模型 + 校验 + 序列化，FastAPI 底层） |
 | Maven 依赖 | **uv** / pip（第 10 章） |
 
-**起点**：FastAPI 官方教程（极优秀）。它天然用类型提示生成 API 文档、校验请求——你会发现类型提示（第 8 章）在这里威力倍增。
+**起点**：本书 **[进阶 · Web 后端篇](web/01-pydantic.md)**（pydantic + FastAPI + SQLAlchemy + 认证 + 测试，四章完整实战）。类型提示（第 8 章）在这里威力倍增——FastAPI 官方教程是优秀补充。
 
 ### 📊 数据科学 / 分析
 

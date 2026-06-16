@@ -32,3 +32,6 @@ Thumbs.db
 
 # pytest 缓存
 .pytest_cache/
+
+# 数据库文件（运行产物）
+*.db

@@ -73,17 +73,23 @@ plugins:
 
 nav:
   - 首页: index.md
-  - 第 1 章 · 语法快速对照: 01-syntax.md
-  - 第 2 章 · 函数: 02-functions.md
-  - 第 3 章 · 数据模型与"一切皆对象": 03-data-model.md
-  - 第 4 章 · OOP: 04-oop.md
-  - 第 5 章 · 异常: 05-exceptions.md
-  - 第 6 章 · 模块与包: 06-modules.md
-  - 第 7 章 · Pythonic 惯用法: 07-pythonic.md
-  - 第 8 章 · 类型提示: 08-type-hints.md
-  - 第 9 章 · 标准库对照速查: 09-stdlib.md
-  - 第 10 章 · 工程化基础: 10-engineering.md
-  - 第 11 章 · 并发模型: 11-concurrency.md
-  - 第 12 章 · 常见陷阱与反 Java 习惯: 12-gotchas.md
-  - 第 13 章 · 贯穿项目实战: 13-project.md
-  - 第 14 章 · 进阶路线图: 14-roadmap.md
+  - 核心教程:
+      - 第 1 章 · 语法快速对照: 01-syntax.md
+      - 第 2 章 · 函数: 02-functions.md
+      - 第 3 章 · 数据模型与"一切皆对象": 03-data-model.md
+      - 第 4 章 · OOP: 04-oop.md
+      - 第 5 章 · 异常: 05-exceptions.md
+      - 第 6 章 · 模块与包: 06-modules.md
+      - 第 7 章 · Pythonic 惯用法: 07-pythonic.md
+      - 第 8 章 · 类型提示: 08-type-hints.md
+      - 第 9 章 · 标准库对照速查: 09-stdlib.md
+      - 第 10 章 · 工程化基础: 10-engineering.md
+      - 第 11 章 · 并发模型: 11-concurrency.md
+      - 第 12 章 · 常见陷阱与反 Java 习惯: 12-gotchas.md
+      - 第 13 章 · 贯穿项目实战: 13-project.md
+      - 第 14 章 · 进阶路线图: 14-roadmap.md
+  - 进阶 · Web 后端:
+      - 进阶 1 · pydantic v2: web/01-pydantic.md
+      - 进阶 2 · FastAPI 核心与异步: web/02-fastapi.md
+      - 进阶 3 · 持久化与认证: web/03-persistence.md
+      - 进阶 4 · 测试与部署: web/04-test-deploy.md
