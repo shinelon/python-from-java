@@ -285,7 +285,7 @@ def describe(point):
             return f"point ({x}, {y})"
 ```
 
-> 简单的值匹配，它就当 switch 用；它真正强大在能**解构数据结构**（第 7 章会再提）。
+> 简单的值匹配，它就当 switch 用；它真正强大在能**解构数据结构**（第 7 章会再提）。注意：若无任何 `case` 匹配，函数返回 `None`——像 switch 的 default 一样，用 `case _:` 兜底更稳妥（见下面练习 1.2）。
 
 ---
 
@@ -375,4 +375,4 @@ Python 内置四件套，对应 Java 的常见容器：
 
 ---
 
-下一章：[第 2 章 · 函数](02-functions.md)。
+[← 回首页](index.md) ｜ 下一章：[第 2 章 · 函数](02-functions.md)。

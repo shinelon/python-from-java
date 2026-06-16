@@ -29,7 +29,7 @@ Python 所有异常继承自 `BaseException`，绝大多数你写的继承 `Exce
 | Python | Java 类比 | 何时抛 |
 |---|---|---|
 | `ValueError` | `IllegalArgumentException` | 值的类型对但内容非法 |
-| `TypeError` | `ClassCastException` | 类型不对 |
+| `TypeError` | 类型/操作不兼容（近似 `IllegalArgumentException`） | "a"+1、调用不可调用对象 |
 | `KeyError` | （Map 找不到键） | `dict[key]` 键不存在 |
 | `IndexError` | `IndexOutOfBoundsException` | 索引越界 |
 | `FileNotFoundError` | `FileNotFoundException` | 文件不存在 |

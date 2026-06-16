@@ -167,7 +167,7 @@ asyncio.run(main())               # 启动事件循环
 
 !!! info "和 Java 的对应"
     - `asyncio` ≈ Java 的**响应式**（Reactor/RxJava）或 **虚拟线程（Virtual Threads, Java 21）**：都是为高并发 IO 设计。
-    - 区别：asyncio 是**显式 async/await 传染**（一旦 async，调用链都得 async）；Java 虚拟线程让你**用同步代码写高并发**，心智更轻。Python 社区也在讨论类似方案（PEP 703 free-threading 等）。
+    - 区别：asyncio 是**显式 async/await 传染**（一旦 async，调用链都得 async）；Java 虚拟线程让你**用同步代码写高并发**，心智更轻。PEP 703 的 free-threading（no-GIL）已在 3.13 提供实验性构建，未来或成默认。
 
 ---
 

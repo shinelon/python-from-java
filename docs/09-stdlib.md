@@ -155,7 +155,7 @@ obj = json.loads(text)                                    # 反序列化
 | `ensure_ascii=False` | （默认就是 UTF-8） |
 
 !!! note "要点"
-    - 默认 `dumps` 会把非 ASCII 转义（`"小明"` → `"小明"`）。中文项目务必 `ensure_ascii=False`。
+    - 默认 `dumps` 会把非 ASCII 转义：`"小明"` → `"小明"`。中文项目务必 `ensure_ascii=False`。
     - 复杂对象模型（嵌套、校验）用第三方 **`pydantic`**（FastAPI 底层），相当于 Jackson + Bean Validation。
 
 ---

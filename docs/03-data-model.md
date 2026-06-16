@@ -78,7 +78,7 @@ Python 缓存 `-5` 到 `256` 的小整数（Java 是 `-128` 到 `127`），这�
 a, b = 256, 256
 a is b      # True（缓存）
 a, b = 257, 257
-a is b      # 可能 False！
+a is b      # 模块里常为 True（编译期常量），REPL 里才可能 False
 ```
 
 !!! tip "Pythonic 写法"

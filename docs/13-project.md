@@ -119,7 +119,7 @@ def summarize(entries: Iterator[LogEntry]) -> dict:
     return {
         "total": len(entries),
         "status_codes": dict(Counter(e.status for e in entries)),
-        "error_rate": mean(e.is_error for e in entries),  # bool 求平均 = 比例
+        "error_rate": mean(e.is_error for e in entries) if entries else 0.0,  # bool 求平均=比例；空列表兜底
         "duration": {
             "mean": mean(durations),
             "median": median(durations),
@@ -196,12 +196,14 @@ def test_parse_error_status():
 import pytest
 
 @pytest.mark.parametrize("line, status", [
-    ("... 200 ...", 200),
-    ("... 404 ...", 404),
-    ("... 500 ...", 500),
+    ("2026-06-16T10:00:01 GET /a 200 0.1", 200),
+    ("2026-06-16T10:00:02 GET /b 404 0.2", 404),
+    ("2026-06-16T10:00:03 GET /c 500 0.3", 500),
 ])
 def test_status_codes(line, status):
-    assert parse_line(line).status == status
+    entry = parse_line(line)
+    assert entry is not None
+    assert entry.status == status
 ```
 
 ---

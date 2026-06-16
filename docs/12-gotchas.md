@@ -9,7 +9,7 @@
 ### 用 `==` 判 `None`
 
 ```python
-if x == None: ...     # ❌ 能跑，但 PEP 8 禁止，且可能匹配非 None 的"等于 None"对象
+if x == None: ...     # ❌ PEP 8 禁止；is 表达"同一单例"，语义更准（详见第 3 章）
 if x is None: ...     # ✅ 判 None 一律用 is
 ```
 

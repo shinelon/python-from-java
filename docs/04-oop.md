@@ -249,6 +249,8 @@ class Account:
 常用选项：
 
 ```python
+from dataclasses import dataclass, field
+
 @dataclass(frozen=True)          # 不可变（像 record）
 class Config:
     host: str
@@ -355,7 +357,7 @@ f._Foo__secret    # 3（绕过 mangling 仍能访问）
       ```
 
 ??? question "练习 4.2"
-    解释下面代码为何 `a == b` 为 `True`，但 `len({a})` 和 `len({a, b})` 的关系可能不符合预期，并修复。
+    解释下面代码为何 `a == b` 为 `True`，但 `len({a})` 会抛 `TypeError: unhashable`，并修复。
     ```python
     @dataclass
     class Point:

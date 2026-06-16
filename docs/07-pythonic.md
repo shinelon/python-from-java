@@ -300,9 +300,8 @@ for name, age in zip(names, ages):
     print(name, age)
 
 # 解包：星号收集剩余
-first, *rest = [1, 2, 3, 4]    # first=1, rest=[2,3,4]
-a, *, b = ...                  # 也能用在函数调用：展开可迭代对象
-print(*[1, 2, 3])              # 等价于 print(1, 2, 3)
+first, *rest = [1, 2, 3, 4]    # first=1, rest=[2,3,4]（星号收集剩余元素）
+print(*[1, 2, 3])              # 调用时用 * 展开可迭代对象 → 等价于 print(1, 2, 3)
 ```
 
 ---

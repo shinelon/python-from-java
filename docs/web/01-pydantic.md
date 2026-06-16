@@ -12,7 +12,7 @@
 uv add pydantic          # 或 pip install pydantic
 ```
 
-本教程基于 **pydantic v2**（2023 年发布，底层用 Rust 重写，比 v1 快 5–50 倍）。v1 的很多 API（`.dict()`、`.parse_obj()`、`@validator`）在 v2 已改名——遇到老代码注意迁移。
+本教程基于 **pydantic v2**（2023 年发布，底层用 Rust 重写，比 v1 快 5 到 50 倍）。v1 的很多 API（`.dict()`、`.parse_obj()`、`@validator`）在 v2 已改名——遇到老代码注意迁移。
 
 ---
 
@@ -220,7 +220,7 @@ v2 的方法命名统一为 `model_*`：
 
 ```python
 bm = Bookmark(url="https://x.com", title="X")
-bm.model_dump()          # {'url': Url('https://x.com'), 'title': 'X'}
+bm.model_dump()          # → dict，如 {'url': <url 对象>, 'title': 'X'}
 bm.model_dump_json()     # '{"url":"https://x.com","title":"X"}'
 
 # 选择性输出（序列化控制）
