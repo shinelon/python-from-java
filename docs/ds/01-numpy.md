@@ -34,7 +34,7 @@ uv add numpy            # 或 pip install numpy
 `ndarray` 的关键特性：
 
 - **固定 dtype**（所有元素同类型，如 `int64`/`float64`）——这是性能的来源（连续内存、C 层操作）。
-- **多维**：`np.array([[1,2],[3,4]])` 是 2×3 矩阵（`.shape`、`.ndim`、`.dtype`）。
+- **多维**：`np.array([[1,2,3],[4,5,6]])` 是 2×3 矩阵（`.shape`、`.ndim`、`.dtype`）。
 - **逐元素运算**：`a + b`、`a * 2`、`a > 0` 自动作用到每个元素。
 
 ```python

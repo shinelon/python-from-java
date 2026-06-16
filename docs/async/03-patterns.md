@@ -166,7 +166,7 @@ asyncio.run(main(), debug=True)       # 代码开启
 - [ ] CPU 密集放 `async def` 期待加速 → 协程不解决 CPU 并行，走进程
 - [ ] 在 `asyncio.run` 内再调 `asyncio.run` → `RuntimeError`
 
-!!! summary "一句话"
+!!! abstract "一句话"
     异步的命门是**"绝不在 async 里阻塞"**——用异步库，或用 `to_thread` 托管阻塞调用。其余都是细节。
 
 ---

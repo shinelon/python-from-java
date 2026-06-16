@@ -24,7 +24,7 @@ Java 几乎没有对应生态。Python 的统治区：
 - **NumPy**：多维数组、向量化计算（底层 C，释放 GIL，真正并行）。
 - **Pandas**：表格数据（DataFrame，类似内存数据库）。
 - **Jupyter Notebook**：交互式探索、可视化。
-- **Matplotlib** / **Plotly**：绘图。
+- **matplotlib** / **Plotly**：绘图。
 
 **起点**：本书 **[进阶 · 数据科学篇](ds/01-numpy.md)**（NumPy + Pandas + matplotlib，三章完整）。Java 几乎无对应生态——这正是 Python 的统治区。
 

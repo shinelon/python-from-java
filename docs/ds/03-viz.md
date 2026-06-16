@@ -118,7 +118,7 @@ plt.rcParams["axes.unicode_minus"] = False    # 负号正常显示
 ```
 
 !!! tip "保存而非显示"
-    脚本/服务器里用 `plt.savefig("x.png")` 存图；`plt.show()` 是交互弹窗（Jupyter 里自动内联）。本教程的可视化示例图就是用 `savefig` 生成、嵌入文档的（见 `examples/ds/viz_demo.py`）。
+    脚本/服务器里用 `plt.savefig("x.png")` 存图；`plt.show()` 是交互弹窗（Jupyter 里自动内联）。本篇嵌入的截图由 `examples/ds/viz_demo.py` 用 `savefig` 生成——**标题用英文**，以兼容无中文字体的环境；你跑上文中文标题的代码前需先按本节配好字体。
 
 ---
 

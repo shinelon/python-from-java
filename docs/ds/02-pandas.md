@@ -198,7 +198,7 @@ df = pd.read_sql("SELECT * FROM sales", engine)
     解释为什么 `df[df.amount > 0 & df.region == "north"]` 会报错，并修正。
 
     ??? success "参考答案"
-        `&` 优先级高于比较运算符，且 `==`/`>` 返回的布尔 Series 需要 `&` 而非 `and`，更要括号。修正：`df[(df["amount"] > 0) & (df["region"] == "north")]`。
+        布尔 Series 之间必须用 `&`/`|`（不能用 `and`/`or`），且每个条件要**括号包裹**（`&` 优先级低于比较运算符，不括号会错误结合）。修正：`df[(df["amount"] > 0) & (df["region"] == "north")]`。
 
 ??? question "练习 2.3"
     把两份月度销售 CSV（`jan.csv`、`feb.csv`）纵向合并成一份，按金额降序排列。

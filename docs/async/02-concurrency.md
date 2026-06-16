@@ -29,7 +29,7 @@ results = await asyncio.gather(fetch("a"), fetch("b"), fetch("c"))
 
 </div>
 
-**异常处理**：默认某协程抛异常，gather 把异常放进结果列表（其他继续）。`return_exceptions=False`（默认）则立即把异常抛给 await gather 处。
+**异常处理**：默认（`return_exceptions=False`）任一协程抛异常即立即传播到 `await gather` 处（其余任务不会自动取消，但结果被丢弃）；`return_exceptions=True` 则把异常对象作为结果项返回、不抛出。
 
 ---
 
@@ -46,8 +46,8 @@ a, b = t1.result(), t2.result()
 ```
 
 !!! tip "优先用 TaskGroup"
-    - 新代码用 `TaskGroup`，比 `gather` 的错误传播更清晰（不会"一个任务挂了其他还孤零零跑着"）。
-    - 对照 Java 21 的 **`StructuredTaskScope`**——同样的"结构化并发"理念：子任务生命周期与作用域绑定。
+    - 新代码用 `TaskGroup`，比 `gather` 的错误传播更清晰（不会出现"一个任务失败、其他仍在运行无人取消"）。
+    - 对照 Java 21 的 **`StructuredTaskScope`**（配 `ShutdownOnFailure` 策略）——同样的"结构化并发"理念：子任务生命周期与作用域绑定，任一失败即取消其余。
     - `gather` 仍适合"一次性收集结果、不在乎错误传播"的简单场景。
 
 ---
@@ -70,7 +70,7 @@ for coro in asyncio.as_completed([fetch(u) for u in urls]):
 
 | asyncio | Java 对应 | 用途 |
 |---|---|---|
-| `asyncio.Lock` | `ReentrantLock` | 互斥访问共享资源 |
+| `asyncio.Lock` | `Lock`（非重入；asyncio 无 RLock） | 互斥访问共享资源 |
 | `asyncio.Semaphore` | `Semaphore` | **限流**（最多 N 个并发） |
 | `asyncio.Event` | `CountDownLatch`/`Event` | 等待某个条件发生 |
 | `asyncio.Queue` | `BlockingQueue` | 生产者-消费者 |
