@@ -77,24 +77,7 @@ ENV_FILE=.env.test pytest                      # 测试配置
 
 配置项很多时，分组更清晰（对照 Spring 的嵌套 `@ConfigurationProperties`）。用 `env_nested_delimiter`：
 
-```python
-class Settings(BaseSettings):
-    model_config = SettingsConfigDict(
-        env_nested_delimiter="__",
-        env_file=".env",
-    )
-    db_url: str                        # 读 DB_URL
-    db_pool_size: int = 5              # 读 DB_POOL_SIZE
-    # 或用真正的嵌套模型：
-    class Db(BaseSettings):
-        url: str
-        pool_size: int = 5
-    class Cache(BaseSettings):
-        host: str = "localhost"
-        ttl: int = 300
-```
-
-更地道的嵌套（独立模型 + 字段）：
+把相关配置分组到子模型，环境变量用分隔符表达层级。最干净的方式是**独立子模型 + 字段**：
 
 ```python
 class DbConfig(BaseSettings):
@@ -102,7 +85,7 @@ class DbConfig(BaseSettings):
     pool_size: int = 5
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_nested_delimiter="__")
+    model_config = SettingsConfigDict(env_nested_delimiter="__", env_file=".env")
     db: DbConfig = DbConfig()      # 读 DB__URL, DB__POOL_SIZE
 ```
 

@@ -1,4 +1,4 @@
-# 进阶 1 · 环境与 Python 版本管理
+# 进阶 1 · 环境与版本管理
 
 第 10 章给了 uv/pip 的速览。本章深入：**虚拟环境原理**、**多 Python 版本管理**、两条工具链（uv / pip+venv）的完整工作流。Java 工程师习惯了"全局一个 JDK + Maven 管依赖"，Python 的环境管理是工程化的第一道坎——理解原理比记命令更重要。
 
@@ -77,7 +77,7 @@ uv venv                         # 只建 .venv（用当前/pinned 的 Python）
 uv venv --python 3.12           # 指定版本建环境
 ```
 
-`uv init` / `uv sync` 会**自动**创建 `.venv` 并选对 Python 版本——你通常不需要手动 `uv venv`。
+`uv sync` / `uv add` 会**按需创建** `.venv` 并选对 Python 版本（`uv init` 只生成项目骨架）——你通常不需要手动 `uv venv`。
 
 ### 复现环境：`uv sync`
 

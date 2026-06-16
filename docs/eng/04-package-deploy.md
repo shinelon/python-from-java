@@ -87,7 +87,7 @@ dist/
 ```bash
 # 新建一个隔离环境测试（不污染开发环境）
 uv venv /tmp/test-env && uv pip install --python /tmp/test-env dist/logstats-0.1.0-py3-none-any.whl
-/tmp/test-env/Scripts/logstats --help      # 命令可用 → 入口点 OK
+/tmp/test-env/bin/logstats --help          # 命令可用 → 入口点 OK（Windows 用 Scripts/）
 ```
 
 或用 pip：
@@ -167,7 +167,7 @@ CMD ["uvicorn", "bookmarks_api.main:app", "--host", "0.0.0.0", "--port", "8000"]
 1. **多阶段**：builder 装依赖，runtime 只复制 `.venv` + 源码——最终镜像不含 uv/编译器，更小更安全。
 2. **`COPY pyproject.toml` 在源码前**：依赖变化少，先复制能让"装依赖"层命中缓存（源码天天改，放最后）。**两次 `uv sync`**：先 `--no-install-project` 只装依赖（缓存层），再装项目本身。
 3. **`--mount=type=cache,target=/root/.cache/uv`**：uv 的下载缓存跨构建复用，加速重建。
-4. **`--no-dev`**：排除 pytest/ruff 等开发依赖，镜像精简。若你**提交了 `uv.lock`**，两条 `uv sync` 加 `--frozen` 可严格按锁文件精确复现版本（生产推荐）。
+4. **`--no-dev`**：排除 pytest/ruff 等开发依赖，镜像精简。若你**提交了 `uv.lock`**（生产推荐），把 `COPY pyproject.toml ./` 改为 `COPY pyproject.toml uv.lock ./`，两条 `uv sync` 加 `--frozen` 严格按锁文件精确复现版本。
 
 ```bash
 docker build -t bookmarks-api:latest .
@@ -224,7 +224,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v3        # uv 官方 action
+      - uses: astral-sh/setup-uv@v6        # uv 官方 action
       - run: uv sync                        # 装依赖（读 uv.lock）
       - run: uv run ruff check .
       - run: uv run pytest
@@ -233,7 +233,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v3
+      - uses: astral-sh/setup-uv@v6
       - run: uv build
       - run: uv publish                  # token 用 PyPI 的 trusted publishing 更安全
         env:
@@ -270,7 +270,7 @@ jobs:
         `uv build` 生成 `logstats-0.1.0-py3-none-any.whl`（wheel，即装即用的 zip）和 `logstats-0.1.0.tar.gz`（sdist，源码）。wheel 优先因为安装快（无需构建步骤）、确定性高；sdist 作为后备（wheel 不支持的平台/需要本地构建时）。
 
 ??? question "练习 4.2"
-    解释为什么 Dockerfile 里 `COPY pyproject.toml uv.lock` 要放在 `COPY src/` 之前。
+    解释为什么 Dockerfile 里**依赖相关文件**（`pyproject.toml`，生产环境含 `uv.lock`）的 `COPY` 要放在 `COPY src/` 之前。
 
     ??? success "参考答案"
         Docker 按指令顺序分层缓存。依赖文件（pyproject/lock）变化少，放前面能让"装依赖"这层在源码改动时仍命中缓存，避免每次改代码都重装依赖（最耗时）。源码天天改，放最后——改动只使最后一层及之后失效。

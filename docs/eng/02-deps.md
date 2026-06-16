@@ -160,7 +160,7 @@ pip install -e ".[dev]"          # pip：方括号语法装 extras
     [[tool.uv.index]]
     url = "https://pypi.tuna.tsinghua.edu.cn/simple"
     ```
-    或环境变量 `UV_INDEX_URL=...`
+    或环境变量 `UV_INDEX_URL=...`（注意：`[[tool.uv.index]]` 是**追加**镜像、PyPI 仍在；`UV_INDEX_URL` 是**替换**默认源）
 
 -   **pip 镜像**
 
@@ -191,7 +191,7 @@ pip show fastapi           # pip：看某包的依赖
 pip install pipdeptree && pipdeptree   # pip：依赖树（第三方）
 ```
 
-冲突时 uv/pip 会报 `ResolutionAbilityError`/`ResolutionError`。解决：放宽约束、升级冲突包、或用 `overrides`（uv）/手动钉版本。
+冲突时 uv 报 `NoSolutionError`、pip 报 `ResolutionImpossible`（来自 resolvelib）。解决：放宽约束、升级冲突包、或用 uv 的 `overrides` / 手动钉版本。
 
 ---
 
