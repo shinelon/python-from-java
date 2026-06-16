@@ -54,6 +54,8 @@ Java 几乎没有对应生态。Python 的统治区：
 
 ### 📦 打包发布
 
+→ 详见本书 **[进阶 · 工程化与部署篇](eng/04-package-deploy.md)**（打包构建、PyPI 发布、Docker、CI/CD 全链路）。
+
 - 用 `pyproject.toml` + `uv build` / `hatch` / `build` 构建发行包。
 - 发布到 **PyPI**（`uv publish` / `twine`）。
 - 对应 Maven 的 `deploy` 到中央仓库。

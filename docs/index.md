@@ -171,4 +171,15 @@ pip install <package>
 | 进阶 3 | 持久化与认证 | JPA/Hibernate + Spring Security |
 | 进阶 4 | 测试与部署 | MockMvc + Tomcat/部署 |
 
-准备好了？从 [第 1 章 · 语法快速对照](01-syntax.md) 开始；若已掌握核心，直接跳 [进阶 1 · pydantic](web/01-pydantic.md)。
+### 进阶 · 工程化与部署（uv / pip / 打包 / Docker）
+
+> 贯穿项目：`logstats`（发 PyPI）+ `bookmarks-api`（Docker 部署）。详见 [进阶 1](eng/01-env.md)。
+
+| 章 | 主题 | 关键 Java 对照 |
+|---|---|---|
+| 进阶 1 | 环境与版本管理 | 全局 JDK / pyenv |
+| 进阶 2 | 依赖与包管理 | Maven 依赖 + 锁定 |
+| 进阶 3 | 配置与 .env | @ConfigurationProperties / @Profile |
+| 进阶 4 | 打包发布与部署 | Maven deploy / Docker |
+
+准备好了？从 [第 1 章 · 语法快速对照](01-syntax.md) 开始；若已掌握核心，直接跳 [进阶 1 · pydantic](web/01-pydantic.md) 或 [进阶 · 环境与版本管理](eng/01-env.md)。

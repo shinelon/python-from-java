@@ -1,0 +1,17 @@
+# 避免把这些拷进 Docker 构建上下文（减小镜像、加速、防泄露）
+.venv/
+.git/
+.github/
+tests/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+*.db
+Dockerfile
+.dockerignore
+README.md

@@ -93,3 +93,8 @@ nav:
       - 进阶 2 · FastAPI 核心与异步: web/02-fastapi.md
       - 进阶 3 · 持久化与认证: web/03-persistence.md
       - 进阶 4 · 测试与部署: web/04-test-deploy.md
+  - 进阶 · 工程化与部署:
+      - 进阶 1 · 环境与版本管理: eng/01-env.md
+      - 进阶 2 · 依赖与包管理: eng/02-deps.md
+      - 进阶 3 · 配置与 .env: eng/03-config.md
+      - 进阶 4 · 打包发布与部署: eng/04-package-deploy.md
