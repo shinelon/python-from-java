@@ -98,3 +98,11 @@ nav:
       - 进阶 2 · 依赖与包管理: eng/02-deps.md
       - 进阶 3 · 配置与 .env: eng/03-config.md
       - 进阶 4 · 打包发布与部署: eng/04-package-deploy.md
+  - 进阶 · 异步深入:
+      - 异步 1 · 事件循环与协程机制: async/01-event-loop.md
+      - 异步 2 · 并发控制: async/02-concurrency.md
+      - 异步 3 · 进阶模式与陷阱: async/03-patterns.md
+  - 进阶 · 数据科学:
+      - 数据科学 1 · NumPy: ds/01-numpy.md
+      - 数据科学 2 · Pandas: ds/02-pandas.md
+      - 数据科学 3 · 可视化: ds/03-viz.md

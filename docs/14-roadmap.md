@@ -26,7 +26,7 @@ Java 几乎没有对应生态。Python 的统治区：
 - **Jupyter Notebook**：交互式探索、可视化。
 - **Matplotlib** / **Plotly**：绘图。
 
-**起点**：装 `numpy` `pandas`，找一份 CSV 用 Pandas 操练。
+**起点**：本书 **[进阶 · 数据科学篇](ds/01-numpy.md)**（NumPy + Pandas + matplotlib，三章完整）。Java 几乎无对应生态——这正是 Python 的统治区。
 
 ### 🤖 AI / 机器学习
 
@@ -72,7 +72,7 @@ Java 几乎没有对应生态。Python 的统治区：
 | **生成器进阶** | `send`/`throw`/`close`、协程演化 | 流式处理、理解 asyncio 内部 |
 | **描述符（descriptor）** | `property` 的底层，`__get__`/`__set__` | 设计 ORM/校验框架 |
 | **元类（metaclass）** | "类的类"，控制类的创建 | 极少需要，多数场景用 `__init_subclass__` 或装饰器替代 |
-| **asyncio 深入** | 事件循环、任务、同步原语 | 高并发 IO 服务 |
+| **[asyncio 深入](async/01-event-loop.md)** | 事件循环、任务、同步原语 | 本书进阶篇：高并发 IO 服务 |
 | **`__init_subclass__` / `__class_getitem__`** | 现代替代元类的轻量钩子 | 设计可扩展的类层次 |
 
 !!! tip "务实建议"

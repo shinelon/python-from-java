@@ -182,4 +182,24 @@ pip install <package>
 | 进阶 3 | 配置与 .env | @ConfigurationProperties / @Profile |
 | 进阶 4 | 打包发布与部署 | Maven deploy / Docker |
 
-准备好了？从 [第 1 章 · 语法快速对照](01-syntax.md) 开始；若已掌握核心，直接跳 [进阶 1 · pydantic](web/01-pydantic.md) 或 [进阶 · 环境与版本管理](eng/01-env.md)。
+### 进阶 · 异步深入
+
+> `asyncio` 机制、并发控制、同步原语、陷阱。详见 [异步 1](async/01-event-loop.md)。
+
+| 章 | 主题 |
+|---|---|
+| 异步 1 | 事件循环与协程机制 |
+| 异步 2 | 并发控制（gather / TaskGroup / 同步原语） |
+| 异步 3 | 进阶模式与陷阱 |
+
+### 进阶 · 数据科学（NumPy / Pandas）
+
+> Python 的统治领域（Java 无等价物）。详见 [数据科学 1](ds/01-numpy.md)。
+
+| 章 | 主题 |
+|---|---|
+| 数据科学 1 | NumPy（数组、向量化、广播） |
+| 数据科学 2 | Pandas（DataFrame，对照 SQL） |
+| 数据科学 3 | 可视化（matplotlib） |
+
+准备好了？从 [第 1 章 · 语法快速对照](01-syntax.md) 开始；若已掌握核心，按需选 [Web 后端](web/01-pydantic.md)、[工程化与部署](eng/01-env.md)、[异步深入](async/01-event-loop.md) 或 [数据科学](ds/01-numpy.md)。
