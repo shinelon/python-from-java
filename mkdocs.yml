@@ -1,0 +1,89 @@
+site_name: Python for Java Developers
+site_description: 面向 Java 程序员的 Python 核心教程 — 对比驱动，每点讲透
+# 如需上线，改成你自己的仓库地址：
+repo_url: https://github.com/shinelon/python-glm
+repo_name: shinelon/python-glm
+docs_dir: docs
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: 切换深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: 切换浅色模式
+  font:
+    text: Noto Sans SC
+    code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
+
+# 并排对比（grid cards）需要 attr_list + md_in_html；折叠练习需要 details；
+# 代码高亮/注释/复制需要 superfences + highlight。
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+
+plugins:
+  - search:
+      separator: '[\s​\-_,:!=\[\]()"`/]+'
+
+nav:
+  - 首页: index.md
+  - 第 1 章 · 语法快速对照: 01-syntax.md
+  - 第 2 章 · 函数: 02-functions.md
+  - 第 3 章 · 数据模型与"一切皆对象": 03-data-model.md
+  - 第 4 章 · OOP: 04-oop.md
+  - 第 5 章 · 异常: 05-exceptions.md
+  - 第 6 章 · 模块与包: 06-modules.md
+  - 第 7 章 · Pythonic 惯用法: 07-pythonic.md
+  - 第 8 章 · 类型提示: 08-type-hints.md
+  - 第 9 章 · 标准库对照速查: 09-stdlib.md
+  - 第 10 章 · 工程化基础: 10-engineering.md
+  - 第 11 章 · 并发模型: 11-concurrency.md
+  - 第 12 章 · 常见陷阱与反 Java 习惯: 12-gotchas.md
+  - 第 13 章 · 贯穿项目实战: 13-project.md
+  - 第 14 章 · 进阶路线图: 14-roadmap.md

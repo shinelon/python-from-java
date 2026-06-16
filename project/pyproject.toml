@@ -1,0 +1,26 @@
+[project]
+name = "logstats"
+version = "0.1.0"
+description = "Analyze access logs — 贯穿项目（纯标准库 CLI）"
+requires-python = ">=3.13"
+
+# 安装后提供 `logstats` 命令（对应 Java Maven 的可执行入口）
+[project.scripts]
+logstats = "logstats.cli:main"
+
+# 开发依赖
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+# 构建后端（uv 会自动拉取 hatchling）
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/logstats"]
+
+# pytest：即使不安装，也能从 src 导入
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

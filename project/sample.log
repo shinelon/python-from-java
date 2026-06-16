@@ -1,0 +1,11 @@
+2026-06-16T10:00:00 GET /api/users 200 0.045
+2026-06-16T10:00:01 POST /api/login 401 0.120
+2026-06-16T10:00:02 GET /api/users/42 200 0.087
+2026-06-16T10:00:03 GET /api/orders 500 1.234
+2026-06-16T10:00:04 DELETE /api/orders/9 204 0.012
+2026-06-16T10:00:05 GET /api/users 200 0.056
+2026-06-16T10:00:06 GET /static/app.js 200 0.003
+2026-06-16T10:00:07 GET /api/orders 503 0.901
+this line is malformed and should be skipped
+2026-06-16T10:00:08 POST /api/orders 201 0.333
+2026-06-16T10:00:09 GET /api/health 200 0.001

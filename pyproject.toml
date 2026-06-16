@@ -1,0 +1,14 @@
+# 站点构建依赖（用 uv 管理工具环境，与教程理念一致）
+# 本项目不是一个要发布的包，仅用 uv 管理 mkdocs 等文档工具依赖。
+[project]
+name = "python-for-java-devs"
+version = "0.1.0"
+description = "面向 Java 程序员的 Python 核心教程 — MkDocs Material 站点"
+requires-python = ">=3.13"
+dependencies = [
+    "mkdocs>=1.6.1",
+    "mkdocs-material>=9.6",
+]
+
+[tool.uv]
+package = false
