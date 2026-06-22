@@ -1,8 +1,8 @@
 site_name: Python for Java Developers
 site_description: 面向 Java 程序员的 Python 核心教程 — 对比驱动，每点讲透
 # 如需上线，改成你自己的仓库地址：
-repo_url: https://github.com/shinelon/python-glm
-repo_name: shinelon/python-glm
+repo_url: https://github.com/shinelon/python-from-java
+repo_name: shinelon/python-from-java
 docs_dir: docs
 
 theme:
